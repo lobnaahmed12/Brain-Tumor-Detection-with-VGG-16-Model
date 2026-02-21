@@ -117,6 +117,3 @@ python brain_tumor_vgg16.py
 
 ---
 
-If you want, I can also **add a “Code Usage Example” section showing how to predict on a single MRI image**, so the README is even more complete.
-
-Do you want me to add that?
