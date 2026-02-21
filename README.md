@@ -1,21 +1,25 @@
-Brain Tumor Detection with VGG-16
 
-Project Overview
+---
 
-This project implements a brain tumor detection system using MRI scans. It leverages a pretrained VGG16 CNN with fine-tuning to classify brain MRI images into:
+# Brain Tumor Detection with VGG-16
 
-No tumor (no)
+## Overview
 
-Tumor (yes)
+This project implements a **brain tumor detection system** using **MRI scans**. It uses a **pretrained VGG16 convolutional neural network** with fine-tuning to classify MRI images into two categories:
 
-The model achieves high accuracy by combining pretrained ImageNet features with a custom classifier for MRI-specific patterns.
+* **No tumor** (`no`)
+* **Tumor** (`yes`)
 
-Dataset
+The model achieves high accuracy by leveraging pretrained ImageNet features and adding a custom classifier head suitable for medical image classification.
 
-Source: Kaggle – Brain MRI Images for Brain Tumor Detection
+---
 
-Folder Structure:
+## Dataset
 
+* **Source:** [Kaggle – Brain MRI Images for Brain Tumor Detection](https://www.kaggle.com/datasets/navoneel/brain-mri-images-for-brain-tumor-detection)
+* **Folder Structure:**
+
+```
 brain_tumor_dataset/
     train/
         no/
@@ -23,93 +27,96 @@ brain_tumor_dataset/
     val/
         no/
         yes/
+```
 
-Number of classes: 2
+* **Number of classes:** 2
+* **Preprocessing / Augmentation:**
 
-Preprocessing / Augmentation:
+  * Resize images to 224×224 pixels
+  * Random horizontal flip and rotation for training
+  * Normalize using ImageNet mean and standard deviation
 
-Resize to 224×224 pixels
+---
 
-Random horizontal flips & rotations
+## Model Architecture
 
-Normalize with ImageNet mean & std
+* **Base Model:** Pretrained VGG16
 
-Model Architecture
+* **Layer Freezing:**
 
-Base Model: Pretrained VGG16
+  * Frozen: First 4 convolutional blocks (`features[:24]`)
+  * Trainable: Last convolutional block (`features[24:]`)
 
-Layer Freezing:
+* **Custom Classifier:**
 
-Frozen: First 4 convolutional blocks (features[:24]) → generic features
-
-Trainable: Last convolutional block (features[24:]) → MRI-specific patterns
-
-Custom Classifier:
-
+```
 Linear(25088 → 512) → ReLU → BatchNorm → Dropout(0.5)
 Linear(512 → 128) → ReLU → Dropout(0.3)
-Linear(128 → 2) → Output
+Linear(128 → 2) → Output logits
+```
 
-Loss: CrossEntropyLoss
+* **Loss Function:** CrossEntropyLoss
+* **Optimizer:** Adam (learning rate = 1e-4)
+* **Learning Rate Scheduler:** StepLR (step size = 5, gamma = 0.5)
 
-Optimizer: Adam (lr=1e-4)
+---
 
-Scheduler: StepLR (step_size=5, gamma=0.5)
+## Training
 
-Training Results
+* **Device:** CPU (or GPU if available)
+* **Epochs:** 7
+* **Batch size:** 32
 
-Device: GPU (if available) / CPU
+### Training Results
 
-Epochs: 7
+| Epoch | Train Loss | Validation Accuracy |
+| ----- | ---------- | ------------------- |
+| 1     | 0.5485     | 87.35%              |
+| 2     | 0.3566     | 91.70%              |
+| 3     | 0.2588     | 96.84%              |
+| 4     | 0.1961     | 96.44%              |
+| 5     | 0.1581     | 98.02%              |
+| 6     | 0.1293     | 98.02%              |
+| 7     | 0.1033     | 98.81%              |
 
-Batch size: 32
+The model converges quickly and demonstrates high accuracy on MRI scans.
 
-Epoch	Train Loss	Validation Accuracy
-1	0.5485	87.35%
-2	0.3566	91.70%
-3	0.2588	96.84%
-4	0.1961	96.44%
-5	0.1581	98.02%
-6	0.1293	98.02%
-7	0.1033	98.81%
-<p align="center"> <img src="https://i.imgur.com/YOUR_TRAINING_PLOT.png" alt="Training Loss & Accuracy" width="600"/> </p>
+---
 
-The model converges quickly and achieves high accuracy on MRI scans.
+## Usage
 
-⚡ How to Run
+1. **Clone the repository** or download the Python script.
+2. **Prepare the dataset** using the structure above.
+3. **Install dependencies:**
 
-Clone the repository or download the notebook.
-
-Prepare the dataset with the structure above.
-
-Install dependencies:
-
+```bash
 pip install torch torchvision matplotlib
+```
 
-Run the training script:
+4. **Run the training script:**
 
+```bash
 python brain_tumor_vgg16.py
+```
 
-Save trained model (optional):
 
-torch.save(model.state_dict(), "vgg16_brain_tumor.pth")
-Notes
+---
 
-Reduce batch size to 16 or 8 if training on CPU.
+## Notes
 
-You can fine-tune more convolutional layers for better domain adaptation after initial training.
+* Reduce batch size if training on CPU (e.g., 16 or 8) to avoid memory issues.
+* You can fine-tune more convolutional layers after initial training for better domain adaptation.
+* Data augmentation improves model generalization on MRI images.
 
-Use torchvision.transforms for data augmentation to improve generalization.
+---
 
-Example Predictions
-<p align="center"> <img src="https://i.imgur.com/YOUR_PREDICTION_EXAMPLE.png" alt="Example Predictions" width="500"/> </p>
+## References
 
-Blue = Predicted No Tumor
+1. K. Simonyan & A. Zisserman, *“Very Deep Convolutional Networks for Large-Scale Image Recognition”*, 2014 (VGG16).
+2. [Kaggle Dataset: Brain MRI Images for Brain Tumor Detection](https://www.kaggle.com/datasets/navoneel/brain-mri-images-for-brain-tumor-detection)
 
-Red = Predicted Tumor
+---
 
-References
+If you want, I can also **add a “Code Usage Example” section showing how to predict on a single MRI image**, so the README is even more complete.
 
-K. Simonyan & A. Zisserman, “Very Deep Convolutional Networks for Large-Scale Image Recognition”, 2014 (VGG16).
-
-Kaggle Dataset: Brain MRI Images for Brain Tumor Detection
+Do you want me to add that?
