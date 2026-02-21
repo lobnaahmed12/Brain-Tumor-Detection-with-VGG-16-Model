@@ -10,7 +10,6 @@ Tumor (yes)
 
 The model achieves high accuracy by combining pretrained ImageNet features with a custom classifier for MRI-specific patterns.
 
-<p align="center"> <img src="https://i.imgur.com/YOUR_IMAGE_HERE.png" alt="Brain MRI Example" width="500"/> </p>
 Dataset
 
 Source: Kaggle – Brain MRI Images for Brain Tumor Detection
